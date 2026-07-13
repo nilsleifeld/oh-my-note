@@ -1,0 +1,22 @@
+@layer components {
+  .pwa-update-button {
+    position: fixed;
+    left: calc(var(--spacing) * 2);
+    bottom: calc(var(--spacing) * 2);
+    z-index: 10;
+    padding: calc(var(--spacing) * 2) calc(var(--spacing) * 3);
+    border: 1px solid hsl(var(--border));
+    border-radius: var(--radius-lg);
+    background: hsl(var(--primary));
+    color: hsl(var(--primary-foreground));
+    font-size: var(--text-sm);
+    line-height: var(--text-sm--line-height);
+    box-shadow: 0 calc(var(--spacing) * 1) calc(var(--spacing) * 3)
+      hsl(var(--foreground) / 0.12);
+    transition: opacity 0.15s ease;
+  }
+
+  .pwa-update-button:hover {
+    opacity: 0.88;
+  }
+}

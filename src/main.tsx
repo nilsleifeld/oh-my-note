@@ -13,6 +13,7 @@ import { AppHeader } from "./components/AppHeader";
 import { SearchModal } from "./components/search/SearchModal";
 import { RescheduleModal } from "./components/reschedule/RescheduleModal";
 import { MeetingModal } from "./components/meetings/MeetingModal";
+import { PwaUpdateButton } from "./components/PwaUpdateButton";
 import { FeedJumpProvider } from "./features/search/FeedJumpProvider";
 import { SearchModalProvider } from "./features/search/SearchModalProvider";
 import { RescheduleModalProvider } from "./features/blocks/reschedule/RescheduleModalProvider";
@@ -40,6 +41,7 @@ function AppShell() {
               <AppHeader />
               <App />
               <AppFooter />
+              <PwaUpdateButton />
               <SearchModal />
               <RescheduleModal />
               <MeetingModal />

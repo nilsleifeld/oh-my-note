@@ -6,6 +6,7 @@
 @import "./components/app.css";
 @import "./components/app-header.css";
 @import "./components/app-footer.css";
+@import "./components/pwa-update-button.css";
 @import "./components/feed.css";
 @import "./components/skeleton.css";
 @import "./components/day.css";
