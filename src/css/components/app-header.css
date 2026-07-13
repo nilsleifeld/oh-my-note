@@ -137,6 +137,16 @@
     pointer-events: auto;
   }
 
+  .app-header__meetings {
+    display: flex;
+    align-items: center;
+    padding: calc(var(--spacing) * 1);
+    border: 1px solid hsl(var(--border));
+    border-radius: var(--radius-lg);
+    background: hsl(var(--background));
+    pointer-events: auto;
+  }
+
   .app-header__theme {
     display: flex;
     align-items: center;

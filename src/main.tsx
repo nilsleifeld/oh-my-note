@@ -12,9 +12,11 @@ import { AppFooter } from "./components/AppFooter";
 import { AppHeader } from "./components/AppHeader";
 import { SearchModal } from "./components/search/SearchModal";
 import { RescheduleModal } from "./components/reschedule/RescheduleModal";
+import { MeetingModal } from "./components/meetings/MeetingModal";
 import { FeedJumpProvider } from "./features/search/FeedJumpProvider";
 import { SearchModalProvider } from "./features/search/SearchModalProvider";
 import { RescheduleModalProvider } from "./features/blocks/reschedule/RescheduleModalProvider";
+import { MeetingModalProvider } from "./features/meetings/MeetingModalProvider";
 import "./css/main.css";
 
 const queryClient = new QueryClient({
@@ -33,13 +35,16 @@ function AppShell() {
     <FeedJumpProvider>
       <SearchModalProvider>
         <RescheduleModalProvider>
-          <div className={appViewClassName}>
-            <AppHeader />
-            <App />
-            <AppFooter />
-            <SearchModal />
-            <RescheduleModal />
-          </div>
+          <MeetingModalProvider>
+            <div className={appViewClassName}>
+              <AppHeader />
+              <App />
+              <AppFooter />
+              <SearchModal />
+              <RescheduleModal />
+              <MeetingModal />
+            </div>
+          </MeetingModalProvider>
         </RescheduleModalProvider>
       </SearchModalProvider>
     </FeedJumpProvider>

@@ -4,6 +4,7 @@ import { useViewMode, type ViewMode } from "../features/app/ViewModeProvider";
 import { useTheme } from "../features/app/ThemeProvider";
 import { useBlockHistory } from "../features/blocks/history/BlockHistoryProvider";
 import { useNotesFolder } from "../features/folder/FolderProvider";
+import { useMeetingModal } from "../features/meetings/MeetingModalProvider";
 import { useSearchModal } from "../features/search/SearchModalProvider";
 
 function SearchIcon() {
@@ -20,6 +21,26 @@ function SearchIcon() {
     >
       <circle cx="11" cy="11" r="7" />
       <path d="m20 20-3.5-3.5" />
+    </svg>
+  );
+}
+
+function VideoIcon() {
+  return (
+    <svg
+      className="app-header__icon"
+      width="24"
+      height="24"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d="m16 13 5.223 3.482a.5.5 0 0 0 .777-.416V7.87a.5.5 0 0 0-.752-.432L16 10.5" />
+      <rect x="2" y="6" width="14" height="12" rx="2" />
     </svg>
   );
 }
@@ -188,6 +209,7 @@ export function AppHeader() {
   const { isDark, toggleTheme } = useTheme();
   const { canUndo, canRedo, busy, undo, redo } = useBlockHistory();
   const { folderName, closeFolder } = useNotesFolder();
+  const { open: openMeetings } = useMeetingModal();
   const { open: openSearch } = useSearchModal();
   const showFolder = getApiClientKind() === "folder";
 
@@ -269,6 +291,17 @@ export function AppHeader() {
               </button>
             </div>
           ) : null}
+          <div className="app-header__meetings">
+            <button
+              type="button"
+              className="app-header__action"
+              title="Meetings (⌘M)"
+              aria-label="Meetings"
+              onClick={openMeetings}
+            >
+              <VideoIcon />
+            </button>
+          </div>
           <div className="app-header__search">
             <button
               type="button"

@@ -21,4 +21,7 @@ export const queryKeys = {
   search: {
     blocks: (query: string) => ["search", "blocks", query] as const,
   },
+  meetings: {
+    all: ["meetings"] as const,
+  },
 };

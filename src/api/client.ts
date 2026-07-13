@@ -57,6 +57,7 @@ if (apiClientKind === "mock") {
   if (typeof window !== "undefined" && navigator.webdriver) {
     window.__omnE2e = {
       getBlocks: () => mockClient.getBlocksSnapshot(),
+      getMeetings: () => mockClient.getMeetingsSnapshot(),
     };
   }
 }

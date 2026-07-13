@@ -84,6 +84,13 @@ export type BlockSearchPage = PagedResult<BlockSearchHit> & {
   searchableTotal: number;
 };
 
+export type Meeting = {
+  id: string;
+  name: string;
+  url: string;
+  position: number;
+};
+
 export type PagedResult<T> = {
   items: T[];
   total: number;
@@ -99,6 +106,8 @@ export type ApiClient = {
   searchBlocks(filter?: BlockSearchFilter): Promise<BlockSearchPage>;
   saveBlocks(blocks: Block[]): Promise<void>;
   deleteBlocks(ids: string[]): Promise<void>;
+  getMeetings(): Promise<Meeting[]>;
+  saveMeetings(meetings: Meeting[]): Promise<void>;
 };
 
 /** Optimistic mutation payload — snapshot enables rollback on error. */

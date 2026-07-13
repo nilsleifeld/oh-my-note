@@ -5,6 +5,7 @@ import type {
   BlockSearchFilter,
   BlockSearchPage,
   DayDatesFilter,
+  Meeting,
   PagedResult,
 } from "../types/models";
 import {
@@ -43,12 +44,27 @@ function initialMockBlocks(): Block[] {
   return import.meta.env.VITE_SEED === "true" ? createMockSeedBlocks() : [];
 }
 
+function initialMockMeetings(): Meeting[] {
+  if (
+    typeof window !== "undefined" &&
+    Array.isArray(window.__E2E_MOCK_MEETINGS__)
+  ) {
+    return structuredClone(window.__E2E_MOCK_MEETINGS__);
+  }
+  return [];
+}
+
 /** In-memory API client — set `VITE_API_CLIENT=mock`. */
 export class MockApiClient implements ApiClient {
   #blocks: Block[] = initialMockBlocks();
+  #meetings: Meeting[] = initialMockMeetings();
 
   getBlocksSnapshot(): Block[] {
     return structuredClone(this.#blocks);
+  }
+
+  getMeetingsSnapshot(): Meeting[] {
+    return structuredClone(this.#meetings);
   }
 
   async getBlock(id: string): Promise<Block | undefined> {
@@ -98,5 +114,15 @@ export class MockApiClient implements ApiClient {
       }
     }
     this.#blocks = this.#blocks.filter((block) => !idSet.has(block.id));
+  }
+
+  async getMeetings(): Promise<Meeting[]> {
+    await mockDelay();
+    return this.getMeetingsSnapshot();
+  }
+
+  async saveMeetings(meetings: Meeting[]): Promise<void> {
+    await mockDelay();
+    this.#meetings = structuredClone(meetings);
   }
 }
