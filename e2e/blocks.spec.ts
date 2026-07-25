@@ -499,14 +499,7 @@ test.describe("Block-Typ wechseln", () => {
     async function typeShortcut(
       block: ReturnType<typeof blocks>,
       shortcut:
-        | "- "
-        | "[] "
-        | "> "
-        | "# "
-        | "## "
-        | "### "
-        | "#### "
-        | "##### ",
+        "- " | "[] " | "> " | "# " | "## " | "### " | "#### " | "##### ",
     ) {
       const input = blockInput(block);
       await input.click();
