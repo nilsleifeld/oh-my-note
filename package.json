@@ -35,7 +35,7 @@
     "prettier": "^3.9.6",
     "typescript": "~7.0.2",
     "vite": "^8.2.0",
-    "vitest": "^4.1.10"
+    "vitest": "^5.1.2"
   },
   "dependencies": {
     "@tanstack/react-query": "^5.101.4",
